@@ -15,14 +15,14 @@ import tkinter as tk
 recognizer = sr.Recognizer()
 recognizer.energy_threshold = 4000
 recognizer.dynamic_energy_threshold = False
-clave = "activar"
+clave = "activar" #Puedes cambiar esta palabra clave por la que gustes siempre y cuando se encuentre en la base de datos del recognizer.
 wikipedia.set_lang("es")
 assistant = pyttsx3.init()
 voices = assistant.getProperty('voices')
 assistant.setProperty('voice', voices[2].id)
 
 def ejecutar_comando(comando):
-    global anto
+    global contact
     if "abrir spotify" in comando:
         os.system('SPOTIFY.exe')
         time.sleep(2)
@@ -90,9 +90,9 @@ def ejecutar_comando(comando):
     
     #elif "repetir" in comando:
     #    repetir(comandoaux)
-    #elif "enviar mensaje a anto" in comando:
-    #    mensaje = comando.replace("enviar mensaje a anto", "")
-    #    pywhatkit.sendwhatmsg_instantly(anto, mensaje, tab_close=True)
+    #elif "enviar mensaje a contact" in comando:
+    #    mensaje = comando.replace("enviar mensaje a contact", "")
+    #    pywhatkit.sendwhatmsg_instantly(contact, mensaje, tab_close=True)
     #    print("mensaje enviado.")
     else:
         pyautogui.write(comando)
